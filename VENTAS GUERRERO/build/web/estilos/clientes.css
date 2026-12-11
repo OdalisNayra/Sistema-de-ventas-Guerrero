@@ -1,0 +1,11 @@
+/* Snack */
+.snack{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#212529;color:#fff;padding:.5rem .75rem;border-radius:.5rem;display:none;z-index:1080}
+.snack.show{display:block}
+
+/* Tabla compacta como productos */
+#tblClientes td input,
+#tblClientes td select{min-width:140px}
+#tblClientes td input[type="checkbox"]{min-width:auto}
+#tblClientes td.checkbox{text-align:center}
+#tblClientes td.actions-cell{white-space:nowrap}
+#tblClientes .btn{padding:.35rem .7rem}
