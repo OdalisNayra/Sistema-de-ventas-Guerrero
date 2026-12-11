@@ -1,0 +1,222 @@
+/* ==============================
+   Guerrero – Tema Bootstrap 5
+   ============================== */
+
+/* --- Paleta y sobrescrituras de Bootstrap --- */
+:root{
+  --bs-success: #0b7736;
+  --bs-success-rgb: 11,119,54;
+
+  --guerrero-bg:#0f3d2e;
+  --guerrero-bg-2:#0b2e23;
+  --guerrero-accent:#25d366;
+}
+
+/* Botón success con tono Guerrero */
+.btn-success{
+  --bs-btn-bg: var(--bs-success);
+  --bs-btn-border-color: var(--bs-success);
+  --bs-btn-hover-bg: #096532;
+  --bs-btn-hover-border-color:#095d2f;
+  --bs-btn-active-bg:#084d28;
+  --bs-btn-active-border-color:#084522;
+}
+.btn-outline-success{
+  --bs-btn-color: var(--bs-success);
+  --bs-btn-border-color: var(--bs-success);
+  --bs-btn-hover-bg: var(--bs-success);
+  --bs-btn-hover-border-color: var(--bs-success);
+  --bs-btn-active-bg: #084d28;
+  --bs-btn-active-border-color:#084522;
+  --bs-btn-focus-shadow-rgb: var(--bs-success-rgb);
+}
+.text-bg-success{
+  color:#fff !important;
+  background-color: rgba(var(--bs-success-rgb), 1) !important;
+}
+
+/* Bordes y sombras */
+.card, .offcanvas, .navbar, .border, .list-group, .btn{ border-radius:14px; }
+.shadow-soft{ box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.hover-lift{ transition:transform .15s ease, box-shadow .15s ease; }
+.hover-lift:hover{ transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,.12); }
+
+/* Focus accesible */
+:focus-visible{ outline:2px solid rgba(var(--bs-success-rgb), .35); outline-offset:2px; }
+
+/* Buscador header */
+.input-group .input-group-text{ border-right:0; background:#fff; }
+.input-group .form-control.rounded-pill{ border-left:0; }
+
+/* Offcanvas */
+.offcanvas-top{ border-bottom-left-radius:14px; border-bottom-right-radius:14px; }
+
+/* Breadcrumb */
+.breadcrumb{ --bs-breadcrumb-divider: '›'; }
+
+/* Cards catálogo */
+.product-col .card{ border:1px solid #e9ecef; }
+.product-col .card h6{
+  font-size:.95rem; line-height:1.2;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.product-col .card del{ color:#98a2b3; }
+.object-fit-contain{ object-fit:contain; }
+.product-col .badge{ z-index:1; top:0; right:0; }
+
+/* Footer */
+.footer{ background: var(--guerrero-bg); color:#e9f5ef; }
+.footer a.link-light{ color:#d7f7e7; text-decoration:none; }
+.footer a.link-light:hover{ color:#fff; text-decoration:underline; }
+.footer .text-accent{ color: var(--guerrero-accent); }
+.footer .btn-accent{
+  --bs-btn-bg: var(--guerrero-accent);
+  --bs-btn-border-color: var(--guerrero-accent);
+  --bs-btn-hover-bg: #1ec35c;
+  --bs-btn-hover-border-color: #1bb254;
+  --bs-btn-color: #073b1a;
+  font-weight:600;
+}
+.footer-newsletter{ background: rgba(0,0,0,.06); }
+.footer-bottom{ background: var(--guerrero-bg-2); }
+.footer .form-control{
+  background:#123f30; border-color:#1a5844; color:#dff6ee;
+}
+.footer .form-control::placeholder{ color:#a9d6c6; }
+.footer .form-control:focus{
+  box-shadow:0 0 0 .25rem rgba(37,211,102,.25);
+  border-color:var(--guerrero-accent);
+}
+
+/* Resaltar la categoría seleccionada en el offcanvas */
+#listCategorias .list-group-item.active{
+  background:#e9f7ef;
+  border-color:#cfead9;
+  font-weight:600;
+}
+
+/* Responsive */
+@media (max-width: 991.98px){
+  .footer .footer-newsletter form{ width:100% !important; }
+}
+
+/* ===== Autohide del subnav (barra verde) ===== */
+:root{
+  /* Las actualizamos por JS según la altura real */
+  --header-h: 64px;
+  --subnav-h: 48px;
+}
+
+/* El subnav queda pegado debajo del header blanco */
+#subnav{
+  position: sticky;
+  top: var(--header-h);
+  z-index: 1029;
+  transition: margin-top .22s ease, box-shadow .22s ease, opacity .22s ease;
+}
+
+/* Sombra sutil cuando ya hay scroll */
+body.scrolled #subnav{
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+/* Ocultar el subnav cuando bajamos (colapsa su espacio visualmente) */
+body.subnav-hidden #subnav{
+  margin-top: calc(-1 * var(--subnav-h));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botones de header tipo “chip” */
+.navbar .btn.btn-outline-success.rounded-pill{
+  border-width: 2px;
+  line-height: 1.1;
+  padding-top: .45rem;   /* afinado visual */
+  padding-bottom: .45rem;
+}
+
+/* ==== Header: buscador más compacto + lupa interna ==== */
+
+/* ancho del buscador en desktop (no crece infinito) */
+.header-search{ width: 520px; }                /* base */
+@media (min-width: 1400px){ .header-search{ width: 680px; } }  /* pantallas grandes */
+@media (max-width: 1200px){ .header-search{ width: 420px; } }  /* pantallas medianas */
+
+/* estética del input */
+.header-search .form-control{
+  border: 1.5px solid #d8e3da;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.header-search .form-control:focus{
+  border-color: var(--bs-success);
+  box-shadow: 0 0 0 .2rem rgba(var(--bs-success-rgb), .15);
+}
+
+/* botón/lupa al final del input */
+.header-search .btn-link{
+  color:#8aa598;
+  text-decoration:none;
+}
+.header-search .btn-link:hover{ color: var(--bs-success); }
+
+/* un pelín de aire extra entre marca, buscador y acciones */
+.navbar .navbar-brand{ margin-right: .25rem; }
+
+
+/* Modal login */
+#loginModal .form-control:focus{
+  border-color: var(--bs-success);
+  box-shadow: 0 0 0 .2rem rgba(var(--bs-success-rgb), .15);
+}
+
+/* Dropdown admin – opcional */
+.dropdown-menu {
+  border-radius: 12px;
+  min-width: 16rem;
+}
+
+/* ======= Responsive global ======= */
+
+/* Evita desplazamiento lateral por 1–2px de overflow */
+html, body { overflow-x: hidden; }
+
+/* Buscador del header: ancho adaptativo y oculto en móvil (ya por d-none d-lg-block) */
+.header-search{ width: min(680px, 60vw); }
+@media (max-width: 1400px){ .header-search{ width: 520px; } }
+@media (max-width: 1200px){ .header-search{ width: 420px; } }
+
+/* Subnav (barra verde) en móvil */
+@media (max-width: 991.98px){
+  #subnav .nav-link{ padding:.5rem .75rem; font-size:.95rem; }
+  #subnav .dropdown-menu{ min-width:100%; border-radius:12px; margin-top:.25rem; }
+}
+
+/* Offcanvas categorías más alto en móvil */
+@media (max-width: 991.98px){
+  #offcanvasCategorias{ height: 75vh !important; }
+}
+
+/* Grid de productos: 1 por fila en XS; el resto lo maneja tu botón 3/4/5 para lg+ */
+@media (max-width: 575.98px){
+  #grid .product-col{ width:100%; }
+}
+
+/* Footer: newsletter a 100% en móvil */
+@media (max-width: 991.98px){
+  .footer .footer-newsletter form{ width:100% !important; }
+}
+
+/* Dropdown ligeramente más ancho en desktop */
+.dropdown-menu{ border-radius:12px; min-width:16rem; }
+
+/* Barra admin */
+.admin-toolbar .btn { border-radius: 9999px; }
+
+/* Botón activo (píldora blanca con texto verde) */
+.admin-toolbar .btn.admin-active{
+  background:#fff !important;
+  color:#198754 !important;         /* bs-success */
+  border-color:#fff !important;
+  font-weight:600;
+}
+

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis pedidos - Tienda Guerrero</title>
+
+  <!-- ESTILOS INTERNOS SOLO PARA ESTA PÁGINA -->
+  <style>
+    /* ----------- Estilos generales ----------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f5f7f9;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ----------- Barra superior verde ----------- */
+    .topbar {
+      background-color: #0b7a3b;   /* verde representativo */
+      color: #fff;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .topbar-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .topbar-search {
+      flex: 1;
+      margin: 0 40px;
+      max-width: 450px;
+    }
+
+    .topbar-search input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline,
+    .btn-cart {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline:hover,
+    .btn-cart:hover {
+      background-color: rgba(255,255,255,0.12);
+    }
+
+    /* ----------- Menú verde secundario ----------- */
+    .navbar {
+      background-color: #0b7a3b;
+      color: #fff;
+      padding: 6px 40px 10px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .navbar a {
+      color: #fff;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* ----------- Contenido principal ----------- */
+    .main-page {
+      max-width: 1100px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      color: #0b7a3b;
+    }
+
+    /* Cards de resumen */
+    .cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card-box {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      flex: 1 1 220px;
+      border-top: 4px solid #0b7a3b;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .card-number {
+      font-size: 2rem;
+      margin: 4px 0;
+      color: #0b7a3b;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Tabla historial */
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .table-wrapper {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .table-basic {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .table-basic thead {
+      background-color: #0b7a3b;
+      color: #ffffff;
+    }
+
+    .table-basic th,
+    .table-basic td {
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .table-basic tbody tr:nth-child(even) {
+      background-color: #f4f9f5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-warning {
+      background-color: #ffe08a;
+      color: #7a5a00;
+    }
+
+    .badge-success {
+      background-color: #c8f2c2;
+      color: #1b6b2d;
+    }
+
+    .badge-danger {
+      background-color: #ffd2d2;
+      color: #8b1f1f;
+    }
+
+    .btn-link {
+      background: none;
+      border: 1px solid #0b7a3b;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      color: #0b7a3b;
+      cursor: pointer;
+    }
+
+    .btn-link:hover {
+      background-color: #0b7a3b;
+      color: #ffffff;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+      }
+
+      .topbar-search {
+        margin: 8px 0;
+        order: 3;
+      }
+
+      .navbar {
+        padding: 6px 16px 10px;
+        flex-wrap: wrap;
+      }
+
+      .cards-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR (simil a la de tu sistema) -->
+  <header>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">✓</div>
+        <span>Tienda Guerrero</span>
+      </div>
+
+      <div class="topbar-search">
+        <input type="text" placeholder="¿Qué estás buscando hoy?">
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-outline" type="button">Cerrar sesión</button>
+        <button class="btn-cart" type="button">🛒 Carrito (0)</button>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <a href="index.html">Nuestras categorías</a>
+      <a href="Pedidos.html">Mis pedidos</a>
+      <a href="SobreNosotros.html">Sobre nosotros</a>
+      <a href="Contacto.html">Contacto</a>
+      <span style="margin-left:auto;">⚙ Administración de Sistema</span>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-page">
+    <h1 class="page-title">Mis pedidos</h1>
+
+    <!-- Tarjetas de resumen -->
+    <section class="cards-row">
+      <article class="card-box">
+        <h2 class="card-title">En curso</h2>
+        <p class="card-number">3</p>
+        <p class="card-text">Pedidos que están siendo preparados o en camino.</p>
+      </article>
+
+      <article class="card-box">
+        <h2 class="card-title">Entregados</h2>
+        <p class="card-number">12</p>
+        <p class="card-text">Pedidos entregados correctamente.</p>
+      </article>
+
+      <article class="card-box">
+        <h2 class="card-title">Cancelados</h2>
+        <p class="card-number">1</p>
+        <p class="card-text">Pedidos anulados o devueltos.</p>
+      </article>
+    </section>
+
+    <!-- Historial -->
+    <section>
+      <h2 class="section-title">Historial de pedidos</h2>
+
+      <div class="table-wrapper">
+        <table class="table-basic">
+          <thead>
+            <tr>
+              <th># Pedido</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Método de pago</th>
+              <th>Total</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>000123</td>
+              <td>01/12/2025</td>
+              <td><span class="badge badge-warning">En camino</span></td>
+              <td>Tarjeta</td>
+              <td>S/ 150.90</td>
+              <td><button class="btn-link" type="button">Ver detalle</button></td>
+            </tr>
+            <tr>
+              <td>000122</td>
+              <td>28/11/2025</td>
+              <td><span class="badge badge-success">Entregado</span></td>
+              <td>Contra entrega</td>
+              <td>S/ 89.50</td>
+              <td><button class="btn-link" type="button">Ver detalle</button></td>
+            </tr>
+            <tr>
+              <td>000121</td>
+              <td>20/11/2025</td>
+              <td><span class="badge badge-danger">Cancelado</span></td>
+              <td>Tarjeta</td>
+              <td>S/ 40.00</td>
+              <td><button class="btn-link" type="button">Ver detalle</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

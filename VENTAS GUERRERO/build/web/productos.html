@@ -1,0 +1,149 @@
+<!-- productos.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Tienda Guerrero — Registrar Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap (modal, grid, etc.) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Estilos -->
+  <link rel="stylesheet" href="estilos/productos.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="btn outline" href="index.html" aria-label="Ir al inicio">← Inicio</a>
+      <strong>Administración de Sistema</strong>
+    </div>
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="btn btn-light rounded-pill active" href="productos.html" aria-current="page">Registrar Productos</a>
+      <a class="btn btn-light rounded-pill" href="clientes.html">Registrar Clientes</a>
+      <a class="btn btn-light rounded-pill" href="usuarios.html">Registrar Usuarios</a>
+      <a class="btn btn-light rounded-pill" href="ventas.html">Detalle de Ventas</a>
+    </nav>
+  </header>
+
+  <main class="panel">
+    <div class="panel-header">
+      <h1 class="m-0">Registrar Productos</h1>
+      <div class="actions d-flex gap-2">
+        <button id="btnAgregarFila" class="btn primary" type="button">+ Agregar fila</button>
+        <button id="btnRefrescar" class="btn" type="button" title="Recargar listado">↻ Refrescar</button>
+      </div>
+    </div>
+
+    <section class="filters" aria-label="Filtros de búsqueda">
+      <input id="q" type="search" placeholder="Buscar por nombre, SKU o barcode…" aria-label="Texto de búsqueda" />
+      <select id="categoriaId" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+      </select>
+      <select id="estado" aria-label="Filtrar por estado">
+        <option value="">Todos</option>
+        <option value="1">Activos</option>
+        <option value="0">Inactivos</option>
+      </select>
+      <button id="btnBuscar" class="btn" type="button">Buscar</button>
+    </section>
+
+    <div class="table-wrap">
+      <table class="table align-middle m-0" id="tblProductos">
+        <!-- colgroup antes del thead -->
+        <colgroup>
+            <col><!-- 1: SKU -->
+            <col><!-- 2: Barcode -->
+            <col><!-- 3: Nombre -->
+            <col><!-- 4: Precio -->
+            <col><!-- 5: Categoría -->
+            <col><!-- 6: Unidad -->
+            <col><!-- 7: Impuesto -->
+            <col><!-- 8: Stock mín. -->
+            <col><!-- 9: Stock actual -->
+            <col class="col-activo"><!-- 10: Activo -->
+            <col class="col-acciones"><!-- 11: Acciones -->
+        </colgroup>
+
+        <thead class="table-light">
+          <tr>
+            <th scope="col">SKU</th>
+            <th scope="col">Barcode</th>
+            <th scope="col">Nombre *</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Unidad</th>
+            <th scope="col">Impuesto</th>
+            <th scope="col">Stock mín.</th>
+            <th scope="col">Stock actual</th>
+            <th scope="col" class="text-center">Activo</th>
+            <th scope="col" class="text-nowrap col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody><!-- filas dinámicas --></tbody>
+      </table>
+    </div>
+
+    <p class="help">* Campo obligatorio. Guardas por fila con el botón <em>Guardar</em>.</p>
+  </main>
+
+  <!-- Template de fila (11 TDs; el último SIEMPRE Acciones) -->
+  <template id="tplProductoRow">
+    <tr>
+      <td data-col="sku"></td>
+      <td data-col="barcode"></td>
+      <td data-col="nombre" class="text-wrap"></td>
+      <td data-col="precio" class="text-end"></td>
+      <td data-col="categoria"></td>
+      <td data-col="unidad"></td>
+      <td data-col="impuesto"></td>
+      <td data-col="stockMin" class="text-end"></td>
+      <td data-col="stockAct" class="text-end"></td> <!-- Stock actual -->
+      <td data-col="activo" class="text-center"></td>
+      <td data-col="acciones" class="text-nowrap"></td>
+    </tr>
+  </template>
+
+  <!-- Modal: Stock inicial -->
+  <div class="modal fade" id="modalStockInicial" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="formStockInicial" autocomplete="off">
+        <div class="modal-header">
+          <h5 class="modal-title">Registrar stock inicial (opcional)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="siAlmacen">Almacén</label>
+            <select id="siAlmacen" class="form-select" required></select>
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label" for="siCantidad">Cantidad</label>
+              <input id="siCantidad" type="number" step="0.000001" min="0" class="form-control" placeholder="0.000000" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="siCosto">Costo unitario (S/)</label>
+              <input id="siCosto" type="number" step="0.000001" min="0" class="form-control" placeholder="0.000000" required>
+            </div>
+          </div>
+          <div class="form-text mt-2">
+            Si presionas <b>Omitir</b>, el producto se creará sin stock inicial.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" id="btnSiOmitir" data-bs-dismiss="modal">Omitir</button>
+          <button type="submit" class="btn btn-primary">Crear con stock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="snack" class="snack" role="status" aria-live="polite"></div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="javascript/productos.js"></script>
+</body>
+</html>

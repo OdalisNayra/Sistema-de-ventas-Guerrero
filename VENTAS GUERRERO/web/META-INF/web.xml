@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+  <!-- Filtro de sesión (ajusta el paquete si tu clase está en otro) -->
+  <filter>
+    <filter-name>SessionFilter</filter-name>
+    <filter-class>servelets.SessionFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>SessionFilter</filter-name>
+    <url-pattern>/api/*</url-pattern>
+  </filter-mapping>
+
+  <!-- Auth -->
+  <servlet>
+    <servlet-name>Auth</servlet-name>
+    <servlet-class>servelets.Auth</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Auth</servlet-name>
+    <url-pattern>/api/auth/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- Roles (para el combo de usuarios.html) -->
+  <servlet>
+    <servlet-name>roles</servlet-name>
+    <servlet-class>servelets.roles</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>roles</servlet-name>
+    <url-pattern>/api/roles</url-pattern>
+  </servlet-mapping>
+
+  <!-- Usuarios (listado y detalle; incluye /api/usuarios/*) -->
+  <servlet>
+    <servlet-name>usuarios</servlet-name>
+    <servlet-class>servelets.usuarios</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>usuarios</servlet-name>
+    <url-pattern>/api/usuarios</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>usuarios</servlet-name>
+    <url-pattern>/api/usuarios/*</url-pattern>
+  </servlet-mapping>
+
+  <!-- (opcional)
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+  -->
+</web-app>

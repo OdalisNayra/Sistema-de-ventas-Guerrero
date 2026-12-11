@@ -1,0 +1,141 @@
+:root{
+  --green:#1f7a36; --green-2:#2d8a45; --bg:#f5f7fb; --surface:#fff;
+  --ink:#111; --muted:#23aa1c; --radius:16px; --shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:system-ui, Segoe UI, Roboto, Arial, sans-serif;
+}
+h1{margin:.25rem 0 .6rem}
+
+.topbar{
+  position:sticky; top:0; z-index:5; background:var(--green); color:#fff;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.75rem 1rem; box-shadow:var(--shadow);
+}
+.brand{display:flex; align-items:center; gap:.75rem}
+.nav{display:flex; gap:.5rem}
+
+.btn{
+  border:1px solid #e5e7eb; background:#fff; border-radius:999px;
+  padding:.45rem .9rem; cursor:pointer;
+}
+.btn:hover{background:#f9fafb}
+.btn.primary{background:var(--green); border-color:var(--green); color:#fff}
+.btn.primary:hover{background:var(--green-2)}
+.btn.outline{background:transparent; border-color:#fff; color:#fff}
+.btn.outline.active{background:#fff; color:var(--green)}
+
+.panel{max-width:1200px; margin:1rem auto; padding:0 1rem}
+.panel-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:.75rem}
+
+.filters{
+  display:grid; grid-template-columns:1fr 240px 150px auto; gap:.5rem;
+  background:var(--surface); border-radius:var(--radius); padding:.75rem; box-shadow:var(--shadow);
+}
+.filters input,.filters select,.filters button{height:38px}
+
+.table-wrap{
+  margin-top:1rem; background:var(--surface); border-radius:var(--radius);
+  box-shadow:var(--shadow); overflow:auto;
+}
+.table{
+  width:100%; border-collapse:collapse; min-width:1150px;
+}
+.table th, .table td{
+  padding:.55rem .5rem; border-bottom:1px solid #eee; text-align:left; vertical-align:middle;
+}
+.table th{background:#fafafa; font-weight:700}
+.table input, .table select{
+  width:100%; padding:.4rem .5rem; border:1px solid #e5e7eb; border-radius:8px; background:#fff;
+}
+
+/* Badges opcionales */
+.badge{font-size:.75rem; color:#fff; background:#9ca3af; padding:.15rem .45rem; border-radius:999px}
+
+.help{color:var(--muted); font-size:.9rem; margin:.75rem 0 2rem}
+.snack{
+  position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+  background:#111; color:#fff; padding:.6rem .9rem; border-radius:999px; display:none;
+}
+.snack.show{display:block}
+
+@media (max-width:900px){
+  .filters{grid-template-columns:1fr 1fr}
+}
+
+/* ===== Modal: Stock inicial ===== */
+#modalStockInicial .modal-content{border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,.18)}
+#modalStockInicial .modal-header{border-bottom:1px solid #eef1f4}
+#modalStockInicial .modal-title{font-weight:600}
+#modalStockInicial .form-label{font-weight:600; font-size:.95rem}
+#modalStockInicial .form-control, #modalStockInicial .form-select{height:42px}
+#modalStockInicial .modal-footer .btn{min-width:140px; font-weight:600; border-radius:10px}
+#modalStockInicial .btn-outline-secondary{
+  color:#495057!important; background-color:#fff!important; border-color:#c7ced6!important;
+}
+#modalStockInicial .btn-outline-secondary:hover{
+  color:#212529!important; background-color:#f1f3f5!important; border-color:#b9c1c9!important;
+}
+#modalStockInicial .btn-primary{
+  color:#fff!important; background-color:#0d6efd!important; border-color:#0d6efd!important;
+}
+#modalStockInicial .btn-primary:hover{filter:brightness(.95)}
+#modalStockInicial .form-text{color:#6c757d}
+
+/* ===== Formato específico de #tblProductos ===== */
+#tblProductos{ table-layout:fixed; }
+
+/* 4) Precio, 8) Stock mín. y 9) Stock actual a la derecha */
+#tblProductos thead th:nth-child(4),
+#tblProductos tbody td:nth-child(4),
+#tblProductos thead th:nth-child(8),
+#tblProductos tbody td:nth-child(8),
+#tblProductos thead th:nth-child(9),
+#tblProductos tbody td:nth-child(9){
+  text-align:right;
+}
+
+/* Activo (penúltima columna) centrado con nth-last-child(2) */
+#tblProductos thead th:nth-last-child(2),
+#tblProductos tbody td:nth-last-child(2){
+  text-align:center;
+}
+
+/* Acciones (última columna) */
+#tblProductos th.col-actions{
+  width: 260px;
+  white-space: nowrap;
+}
+#tblProductos tbody tr > td:last-child{
+  width: 260px;
+  white-space: nowrap;
+  display: table-cell !important;
+}
+
+/* Botones dentro de Acciones */
+#tblProductos tbody tr > td:last-child .btn{
+  margin-right:.4rem;
+  border-radius:999px;
+  padding:.30rem .8rem;
+  font-size:.88rem;
+}
+#tblProductos tbody tr > td:last-child .btn:last-child{ margin-right:0; }
+
+/* Checkbox de solo-lectura en “Activo” (penúltima) */
+#tblProductos tbody tr > td:nth-last-child(2) input[type="checkbox"]{
+  accent-color:#18b36a;
+  pointer-events:none;
+  transform:scale(1.05);
+}
+
+/* Seguridad ante contenidos largos */
+#tblProductos th, #tblProductos td{
+  overflow:hidden; text-overflow:ellipsis;
+}
+
+/* Fuerza de anchos desde <colgroup> */
+#tblProductos col.col-activo   { width: 70px; }
+#tblProductos col.col-acciones { width: 260px; }

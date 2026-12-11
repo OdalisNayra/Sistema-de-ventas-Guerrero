@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto - Tienda Guerrero</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f5f7f9;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background-color: #0b7a3b;
+      color: #fff;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .topbar-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .topbar-search {
+      flex: 1;
+      margin: 0 40px;
+      max-width: 450px;
+    }
+
+    .topbar-search input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline,
+    .btn-cart {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline:hover,
+    .btn-cart:hover {
+      background-color: rgba(255,255,255,0.12);
+    }
+
+    /* ----------- Menú verde secundario ----------- */
+    .navbar {
+      background-color: #0b7a3b;
+      color: #fff;
+      padding: 6px 40px 10px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .navbar a {
+      color: #fff;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* ----------- Contenido principal ----------- */
+    .main-page {
+      max-width: 1100px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      color: #0b7a3b;
+    }
+
+    /* Layout de contacto */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .card-box {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+      border-top: 4px solid #0b7a3b;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .card-box p {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .card-box strong {
+      font-weight: 600;
+    }
+
+    .contact-list {
+      padding-left: 18px;
+      font-size: 0.95rem;
+    }
+
+    /* Formulario */
+    .form-title {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      border: 1px solid #cccccc;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #0b7a3b;
+    }
+
+    .btn-main {
+      align-self: flex-start;
+      background: #0b7a3b;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-main:hover {
+      opacity: 0.9;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+      }
+
+      .topbar-search {
+        margin: 8px 0;
+        order: 3;
+      }
+
+      .navbar {
+        padding: 6px 16px 10px;
+        flex-wrap: wrap;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">✓</div>
+        <span>Tienda Guerrero</span>
+      </div>
+
+      <div class="topbar-search">
+        <input type="text" placeholder="¿Qué estás buscando hoy?">
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-outline" type="button">Cerrar sesión</button>
+        <button class="btn-cart" type="button">🛒 Carrito (0)</button>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <a href="index.html">Nuestras categorías</a>
+      <a href="Pedidos.html">Mis pedidos</a>
+      <a href="SobreNosotros.html">Sobre nosotros</a>
+      <a href="Contacto.html">Contacto</a>
+      <span style="margin-left:auto;">⚙ Administración de Sistema</span>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-page">
+    <h1 class="page-title">Contáctanos</h1>
+
+    <section class="contact-layout">
+      <!-- Columna izquierda: información -->
+      <div>
+        <article class="card-box">
+          <h2 class="card-title">Información de contacto</h2>
+          <p><strong>Teléfono:</strong> (+51) 999 999 999</p>
+          <p><strong>Correo:</strong> soporte@tiendaguerrero.com</p>
+          <p><strong>Dirección:</strong> Jr. Comercio 123, Chiclayo, Perú</p>
+          <p><strong>Horario de atención:</strong><br>
+            Lunes a sábado de 9:00 a.m. a 8:00 p.m.
+          </p>
+        </article>
+
+        <article class="card-box">
+          <h2 class="card-title">Redes sociales</h2>
+          <ul class="contact-list">
+            <li>Facebook: @TiendaGuerrero</li>
+            <li>Instagram: @tienda.guerrero</li>
+            <li>WhatsApp: (+51) 999 999 999</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Columna derecha: formulario -->
+      <div class="card-box">
+        <h2 class="form-title">Envíanos un mensaje</h2>
+        <!-- Solo visual, no envía a ningún lado -->
+        <form class="contact-form" onsubmit="return false;">
+          <label class="form-label">
+            Nombre completo
+            <input type="text" class="form-input" placeholder="Escribe tu nombre">
+          </label>
+
+          <label class="form-label">
+            Correo electrónico
+            <input type="email" class="form-input" placeholder="tucorreo@ejemplo.com">
+          </label>
+
+          <label class="form-label">
+            Asunto
+            <input type="text" class="form-input" placeholder="Tema del mensaje">
+          </label>
+
+          <label class="form-label">
+            Mensaje
+            <textarea rows="4" class="form-textarea" placeholder="Escribe tu mensaje"></textarea>
+          </label>
+
+          <button type="button" class="btn-main">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

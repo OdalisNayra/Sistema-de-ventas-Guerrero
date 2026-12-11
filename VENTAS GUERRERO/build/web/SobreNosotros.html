@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sobre Tienda Guerrero</title>
+
+  <!-- ESTILOS INTERNOS SOLO PARA ESTA PÁGINA -->
+  <style>
+    /* ----------- Estilos generales ----------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f5f7f9;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ----------- Barra superior verde ----------- */
+    .topbar {
+      background-color: #0b7a3b;
+      color: #fff;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .topbar-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .topbar-search {
+      flex: 1;
+      margin: 0 40px;
+      max-width: 450px;
+    }
+
+    .topbar-search input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 20px;
+      border: none;
+      font-size: 0.9rem;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline,
+    .btn-cart {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline:hover,
+    .btn-cart:hover {
+      background-color: rgba(255,255,255,0.12);
+    }
+
+    /* ----------- Menú verde secundario ----------- */
+    .navbar {
+      background-color: #0b7a3b;
+      color: #fff;
+      padding: 6px 40px 10px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .navbar a {
+      color: #fff;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* ----------- Contenido principal ----------- */
+    .main-page {
+      max-width: 1100px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      color: #0b7a3b;
+    }
+
+    /* Layout sobre nosotros */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr;
+      gap: 24px;
+      margin-bottom: 24px;
+      align-items: start;
+    }
+
+    .about-text p {
+      margin-bottom: 10px;
+      line-height: 1.5;
+      font-size: 0.97rem;
+    }
+
+    .about-image-box {
+      margin: 0;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .about-image {
+      width: 100%;
+      display: block;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .about-caption {
+      padding: 8px 10px 10px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* Cards de misión / visión / valores */
+    .cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card-box {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      flex: 1 1 260px;
+      border-top: 4px solid #0b7a3b;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .values-list {
+      padding-left: 18px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+      }
+
+      .topbar-search {
+        margin: 8px 0;
+        order: 3;
+      }
+
+      .navbar {
+        padding: 6px 16px 10px;
+        flex-wrap: wrap;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-logo">✓</div>
+        <span>Tienda Guerrero</span>
+      </div>
+
+      <div class="topbar-search">
+        <input type="text" placeholder="¿Qué estás buscando hoy?">
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-outline" type="button">Cerrar sesión</button>
+        <button class="btn-cart" type="button">🛒 Carrito (0)</button>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <a href="index.html">Nuestras categorías</a>
+      <a href="Pedidos.html">Mis pedidos</a>
+      <a href="SobreNosotros.html">Sobre nosotros</a>
+      <a href="Contacto.html">Contacto</a>
+      <span style="margin-left:auto;">⚙ Administración de Sistema</span>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-page">
+    <section class="about-layout">
+      <div class="about-text">
+        <h1 class="page-title">Sobre Tienda Guerrero</h1>
+        <p>
+          Tienda Guerrero es una tienda virtual dedicada a ofrecer productos de calidad
+          a todo el Perú, con precios justos, atención personalizada y entregas rápidas.
+        </p>
+        <p>
+          Nuestro objetivo es que cada compra sea una experiencia sencilla, segura
+          y confiable para nuestros clientes.
+        </p>
+      </div>
+
+      <figure class="about-image-box">
+        <!-- Cambia la ruta si tu carpeta se llama distinto (por ejemplo "imagenes/") -->
+        <img src="imagenes/logo.jpeg" alt="Equipo de Tienda Guerrero" class="about-image">
+        <figcaption class="about-caption">
+          SOMOS LA MEJOR TIENDA !VEN CON NOSOTROS¡
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="cards-row">
+      <article class="card-box">
+        <h2 class="card-title">Misión</h2>
+        <p class="card-text">
+          Brindar a nuestros clientes una experiencia de compra online confiable,
+          rápida y accesible, ofreciendo productos de calidad y un servicio cercano.
+        </p>
+      </article>
+
+      <article class="card-box">
+        <h2 class="card-title">Visión</h2>
+        <p class="card-text">
+          Ser una de las tiendas virtuales de referencia en el mercado peruano,
+          reconocida por su atención, confianza y variedad de productos.
+        </p>
+      </article>
+
+      <article class="card-box">
+        <h2 class="card-title">Valores</h2>
+        <ul class="values-list">
+          <li>Honestidad y transparencia</li>
+          <li>Respeto por el cliente</li>
+          <li>Responsabilidad en las entregas</li>
+          <li>Mejora continua</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>
